@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Milk ATM Management System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/shared.css">
+  <style>
+    .hero-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.12), transparent 40%),
+        linear-gradient(180deg, #f8fbff 0%, #eaf3fc 100%);
+    }
+    .topbar {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+    .brand img { width: 38px; height: 38px; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+    .pulse-dot.low { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18); }
+    .pulse-dot.empty { background: #ef4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18); }
+
+    .hero-main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 18px auto 40px;
+      padding: 0 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--brand-100);
+      color: var(--brand-700);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-header h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .hero-header p {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .portal-card {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-500);
+    }
+    .portal-card.featured {
+      background: linear-gradient(155deg, #0f172a 0%, #0c4a6e 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+    .portal-card.featured p { color: #cbd5e1; }
+    .portal-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--brand-50);
+      color: var(--brand-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .portal-card.featured .portal-icon {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+    }
+    .portal-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+    }
+    .portal-card p {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      font-size: 0.94rem;
+    }
+    .spec-strip {
+      margin-top: 34px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .spec-item strong { display: block; font-size: 1.1rem; color: var(--brand-700); }
+    .spec-item span { font-size: 0.82rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="hero-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/logo.svg" alt="Smart Milk ATM">
+        <span>Smart Milk ATM</span>
+      </div>
+      <div class="live-pill" id="live-pill">
+        <span class="pulse-dot" id="live-dot"></span>
+        <span id="live-text">Connecting to ATM backend...</span>
+      </div>
+    </header>
+
+    <main class="hero-main">
+      <section class="hero-header">
+        <span class="hero-tag">Automated Dairy Dispenser Simulation</span>
+        <h1>Fresh Milk Dispensing, Reimagined in Software</h1>
+        <p>Select an interface below to operate the full-screen automated Milk ATM kiosk, manage your Customer account and receipts, or control inventory and analytics from the Admin Dashboard.</p>
+      </section>
+
+      <section class="portal-grid">
+        <article class="portal-card featured">
+          <div>
+            <div class="portal-icon">ATM</div>
+            <h2>Full-Screen Milk ATM</h2>
+            <p>Interactive vending machine kiosk with live tank status, quantity presets (0.5L–5L), demo Cash &amp; UPI payment, and animated milk dispensing.</p>
+          </div>
+          <a href="/atm/" class="btn btn-primary btn-lg">Launch Milk ATM Kiosk</a>
+        </article>
+
+        <article class="portal-card">
+          <div>
+            <div class="portal-icon">CU</div>
+            <h2>Customer Portal</h2>
+            <p>Register for an auto-generated Customer ID, view today's 5L daily limit &amp; live milk price, manage your profile, and download digital receipts.</p>
+          </div>
+          <a href="/customer/" class="btn btn-secondary btn-lg">Open Customer Dashboard</a>
+        </article>
+
+        <article class="portal-card">
+          <div>
+            <div class="portal-icon">AD</div>
+            <h2>Admin Dashboard</h2>
+            <p>Monitor live KPIs, refill the 200L tank, update milk prices, manage customer accounts, inspect transactions, alerts, and sales reports.</p>
+          </div>
+          <a href="/admin/" class="btn btn-secondary btn-lg">Open Admin Dashboard</a>
+        </article>
+      </section>
+
+      <section class="spec-strip">
+        <div class="spec-item">
+          <strong class="tabular" id="spec-price">--</strong>
+          <span>Current Milk Price / Liter</span>
+        </div>
+        <div class="spec-item">
+          <strong class="tabular" id="spec-stock">--</strong>
+          <span>Tank Stock (200.00 L Max)</span>
+        </div>
+        <div class="spec-item">
+          <strong class="tabular">5.00 L / Day</strong>
+          <span>Daily Customer Purchase Limit</span>
+        </div>
+        <div class="spec-item">
+          <strong>C++17 + MySQL 8</strong>
+          <span>Atomic Prepared-Stmt Backend</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    (async function loadStatus() {
+      const dot = document.getElementById('live-dot');
+      const txt = document.getElementById('live-text');
+      try {
+        const s = await MilkApi.request('GET', '/api/atm/status');
+        document.getElementById('spec-price').textContent = MilkApi.formatCurrency(s.price_per_liter);
+        document.getElementById('spec-stock').textContent = `${Number(s.current_stock_liters).toFixed(2)} L`;
+        if (s.tank_empty_alert) {
+          dot.className = 'pulse-dot empty';
+          txt.textContent = 'Tank Empty — Refill Required';
+        } else if (s.low_stock_alert) {
+          dot.className = 'pulse-dot low';
+          txt.textContent = `Low Stock (${Number(s.current_stock_liters).toFixed(1)} L left)`;
+        } else {
+          dot.className = 'pulse-dot';
+          txt.textContent = `ATM Online • ${Number(s.current_stock_liters).toFixed(1)} L Ready`;
+        }
+      } catch (e) {
+        dot.className = 'pulse-dot empty';
+        txt.textContent = 'Backend Offline';
+      }
+    })();
+  </script>
+</body>
+</html>

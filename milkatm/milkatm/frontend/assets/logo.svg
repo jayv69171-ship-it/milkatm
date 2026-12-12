@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="dropGrad" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="milkInner" x1="32" y1="22" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#dropGrad)"/>
+  <path d="M32 13C32 13 18 29.2 18 38.5C18 46.5 24.27 52 32 52C39.73 52 46 46.5 46 38.5C46 29.2 32 13 32 13Z" fill="url(#milkInner)"/>
+  <path d="M24 39.5C24 43.2 26.8 46.2 30.5 46.8" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+</svg>
