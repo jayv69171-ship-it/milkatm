@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Milk ATM Kiosk — Smart Milk ATM</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/shared.css">
+  <link rel="stylesheet" href="/css/atm.css">
+</head>
+<body class="atm-body">
+  <div class="kiosk-shell">
+    <!-- Main Touchscreen Display -->
+    <main class="kiosk-screen">
+      <header class="screen-topbar">
+        <div class="screen-brand">
+          <img src="/assets/logo.svg" alt="Smart Milk ATM">
+          <div>
+            <div class="screen-brand-title">SMART MILK ATM • KIOSK #01</div>
+            <div class="screen-brand-sub" id="atm-milk-name">Fresh Pure Cow Milk</div>
+          </div>
+        </div>
+        <div class="screen-clock tabular">
+          <strong id="atm-time">--:--:--</strong>
+          <span id="atm-date">Loading date...</span>
+        </div>
+      </header>
+
+      <section class="screen-body" id="atm-stage">
+        <!-- Rendered dynamically by atm.js -->
+      </section>
+
+      <footer class="screen-footer">
+        <span>Software Simulation • Automated Milk Dispensing Unit</span>
+        <div style="display:flex; gap:14px;">
+          <a href="/customer/" style="color:var(--brand-700); font-weight:600; text-decoration:none;">Customer Portal</a>
+          <a href="/" style="color:var(--brand-700); font-weight:600; text-decoration:none;">Home</a>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Physical Machine Hardware Telemetry Column -->
+    <aside class="kiosk-hardware">
+      <div class="hw-badge">
+        <span>DISPENSER UNIT</span>
+        <span style="display:flex; align-items:center; gap:6px; font-weight:700;">
+          <span class="hw-led" id="hw-led"></span>
+          <span id="hw-status-label">READY</span>
+        </span>
+      </div>
+
+      <div class="tank-module">
+        <div class="tank-title">Main Milk Tank</div>
+        <div class="tank-cylinder">
+          <div class="tank-fill" id="hw-tank-fill" style="height:0%;"></div>
+          <div class="tank-markers">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="tank-readout">
+          <strong class="tabular" id="hw-tank-liters">-- L</strong>
+          <span class="tabular" id="hw-tank-pct">of 200.00 L Capacity</span>
+        </div>
+      </div>
+
+      <div class="hw-meta">
+        <div class="hw-mini">
+          <span>Rate / Liter</span>
+          <strong class="tabular" id="hw-price">--</strong>
+        </div>
+        <div class="hw-mini">
+          <span>Tank Temp</span>
+          <strong>4.0 °C</strong>
+        </div>
+        <div class="hw-mini">
+          <span>Daily Limit</span>
+          <strong class="tabular">5.00 L</strong>
+        </div>
+        <div class="hw-mini">
+          <span>Valve Lock</span>
+          <strong id="hw-valve">SEALED</strong>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/receipt.js"></script>
+  <script src="/js/atm.js"></script>
+</body>
+</html>
